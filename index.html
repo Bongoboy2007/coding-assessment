@@ -4,7 +4,67 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Workers List</title>
-  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+  font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+}
+
+.workers-card {
+  width: 25%;
+  max-width: 400px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.toggle-label {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card-body h3 {
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 1.1em;
+  color: #6b21a8;
+}
+
+.worker {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.status {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.85em;
+  color: white;
+}
+
+.status.available {
+  background-color: #10b981;
+}
+
+.status.working {
+  background-color: #2563eb;
+}
+
+  </style>
 </head>
 <body>
   <section class="workers-card">
@@ -17,6 +77,67 @@
     <div id="workerList" class="card-body"></div>
   </section>
 
-  <script src="script.js"></script>
+  <script>const workers = [
+  { name: "ADHITH", role: "Electrician", status: "Working" },
+  { name: "GOWTHAM KRISHNA T.V.", role: "Electrician", status: "Available" },
+  { name: "Jans Thomas", role: "Electrician", status: "Available" },
+  { name: "Joyal Thomas", role: "Electrician", status: "Working" },
+  { name: "Savier Veliath", role: "Electrician", status: "Available" },
+  { name: "Kaartik Shankar", role: "Electrician", status: "Available" },
+  { name: "Mohamed Nazih", role: "Electrician", status: "Working" },
+  { name: "Nikhil worker", role: "Electrician", status: "Available" },
+  { name: "Rinson Joy", role: "Electrician", status: "Available" },
+  { name: "Albin worker", role: "Mechanic", status: "Available" },
+  { name: "Edric laijyu", role: "Mechanic", status: "Available" },
+  { name: "dalwin workerer", role: "Mechanic", status: "Available" }
+];
+
+const toggle = document.getElementById("availableToggle");
+const listContainer = document.getElementById("workerList");
+
+function groupByRole(data) {
+  return data.reduce((acc, worker) => {
+    acc[worker.role] = acc[worker.role] || [];
+    acc[worker.role].push(worker);
+    return acc;
+  }, {});
+}
+
+function renderWorkers(data) {
+  listContainer.innerHTML = "";
+  const grouped = groupByRole(data);
+
+  for (const role in grouped) {
+    const roleHeader = document.createElement("h3");
+    roleHeader.textContent = role;
+    listContainer.appendChild(roleHeader);
+
+    grouped[role].forEach(worker => {
+      const div = document.createElement("div");
+      div.className = "worker";
+
+      const name = document.createElement("span");
+      name.textContent = worker.name;
+
+      const status = document.createElement("span");
+      status.className = `status ${worker.status.toLowerCase()}`;
+      status.textContent = worker.status;
+
+      div.appendChild(name);
+      div.appendChild(status);
+      listContainer.appendChild(div);
+    });
+  }
+}
+
+toggle.addEventListener("change", () => {
+  const filtered = toggle.checked
+    ? workers.filter(w => w.status === "Available")
+    : workers;
+  renderWorkers(filtered);
+});
+
+renderWorkers(workers);
+</script>
 </body>
 </html>
