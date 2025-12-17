@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <p id="timer">0</p>
+    <button id="start">Start Timer</button>
+
+    <script>
+      let sec = 0;
+      document.getElementById("start").onclick = () => {
+        setInterval(() => {
+          sec = sec + 1;
+          document.getElementById("timer").innerHTML = sec;
+        }, 1000);
+      };
+    </script>
+  </body>
+</html>
