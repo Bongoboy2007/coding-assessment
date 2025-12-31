@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Workers List</title>
+
   <style>
     body {
   font-family: Helvetica, "Helvetica Neue", Arial, sans-serif;
   margin: 0;
   padding: 20px;
   background-color: #f4f4f4;
-  display: flex;
-  justify-content: center;
+  
 }
 
 .workers-card {
@@ -23,17 +23,65 @@
   padding: 16px;
 }
 
-.card-header {
+.toggle-wrapper {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 15px;
+  font-family: sans-serif;
 }
 
-.toggle-label {
+.toggle-text {
   font-weight: bold;
-  cursor: pointer;
+  font-size: 16px;
+  color: #333;
 }
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #4c8caf;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
 
 .card-body h3 {
   margin-top: 16px;
@@ -64,16 +112,20 @@
   background-color: #2563eb;
 }
 
+
   </style>
 </head>
 <body>
   <section class="workers-card">
     <div class="card-header">
       <label class="toggle-label">
-        <input type="checkbox" id="availableToggle" />
-        Available Workers
-      </label>
-    </div>
+       <div class="toggle-wrapper">
+  <label class="switch">
+    <input type="checkbox" id="availableToggle" />
+    <span class="slider"></span>
+  </label>
+  <span class="toggle-text">Available Workers</span>
+</div>
     <div id="workerList" class="card-body"></div>
   </section>
 
